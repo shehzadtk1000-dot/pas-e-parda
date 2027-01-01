@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pas-e-Parda | پسِ پردہ - Tank, Waziristan, D.I. Khan News</title>
 <meta name="description" content="Pas-e-Parda News Channel - Tank District, South Waziristan, North Waziristan, D.I. Khan Division ki taza tareen khabrain.">
+<link rel="canonical" href="https://shehzadtk1000-dot.github.io/pas-e-parda/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#0B1D3A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pas-e-Parda">
+<meta property="og:title" content="Pas-e-Parda | پسِ پردہ - Tank, Waziristan, D.I. Khan News">
+<meta property="og:description" content="Tank, South Waziristan, North Waziristan aur D.I. Khan Division ki taza tareen khabrain, breaking updates aur ilaqai khabrain.">
+<meta property="og:url" content="https://shehzadtk1000-dot.github.io/pas-e-parda/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pas-e-Parda | پسِ پردہ News">
+<meta name="twitter:description" content="Tank, Waziristan aur D.I. Khan Division ki taza khabrain.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -158,7 +169,7 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer p,fo
 </a>
 <nav class="menu" id="menu">
 <a href="#home">Home</a><a href="#latest">Latest News</a><a href="#local">Local</a>
-<a href="#live">Live TV</a><a href="#articles">Articles</a><a href="#admin">Admin</a><a href="#contact">Contact</a>
+<a href="#live">Live TV</a><a href="#articles">Articles</a><a href="#contact">Contact</a>
 </nav>
 <div class="actions">
 <button class="icon-btn" id="darkBtn" aria-label="Dark mode">🌙</button>
@@ -196,19 +207,21 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer p,fo
 </section>
 
 <section id="live">
-<div class="sec-head"><h2>Live <span>TV</span></h2><span class="badge">● 24 CHANNEL SLOTS</span></div>
-<p class="meta" style="margin-bottom:14px">Channel links baad mein add honge. Abhi har card ready hai, click par message ayega.</p>
+<div class="sec-head"><h2>Live <span>TV</span></h2><span class="badge">● CHANNELS</span></div>
+<p class="meta" style="margin-bottom:14px">Channel par tap karein — us channel ki official website khulegi, jahan live stream chalti hai.</p>
 <div class="live-grid" id="liveGrid"></div>
 </section>
 
 <section>
 <div class="sec-head"><h2>News <span>Feed</span></h2><span class="ur">قومی خبریں</span></div>
 <div class="tabs" id="feedTabs">
-<button class="tab" data-feed="geo">Geo Urdu</button>
-<button class="tab active" data-feed="ary">ARY Urdu</button>
-<button class="tab" data-feed="dunya">Dunya Urdu</button>
-<button class="tab" data-feed="express">Express</button>
-<button class="tab" data-feed="urdupoint">UrduPoint</button>
+<button class="tab active" data-feed="All">Sab Khabrain</button>
+<button class="tab" data-feed="ARY News Urdu">ARY Urdu</button>
+<button class="tab" data-feed="Geo News Urdu">Geo Urdu</button>
+<button class="tab" data-feed="Dunya News Urdu">Dunya Urdu</button>
+<button class="tab" data-feed="Express News">Express</button>
+<button class="tab" data-feed="UrduPoint">UrduPoint</button>
+<button class="tab" data-feed="Ilaqai Khabrain">Ilaqai</button>
 </div>
 <p class="meta" id="feedStatus">Feed news load ho rahi hai...</p>
 <div id="feedGrid"></div>
@@ -220,7 +233,7 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer p,fo
 <div id="articleList"><p class="ur">یہاں آپ کے مضامین شائع ہوں گے۔ Admin panel سے article add karein.</p></div>
 </div>
 
-<div class="card pad" id="admin">
+<div class="card pad" id="admin" style="display:none">
 <div class="sec-head"><h2>Admin <span style="color:var(--red)">Panel</span></h2><span class="badge navy">48 HOURS</span></div>
 <form id="adminForm">
 <select id="aType" required>
@@ -234,9 +247,11 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer p,fo
 <input id="aTitle" placeholder="News Title / خبر کا عنوان" required>
 <textarea id="aText" rows="4" placeholder="News detail likhen..." required></textarea>
 <input id="aImg" placeholder="Image URL (optional)">
+<input id="aToken" type="password" placeholder="GitHub Token (sirf pehli dafa, isi phone mein save hoga)" autocomplete="off">
 <button class="btn" type="submit">🚀 Publish News</button>
-<button class="btn gold" type="button" id="clearBtn">Remove My News</button>
-<p class="meta">Rule: Aapki news 48 hours tak valid rahegi. Uske baad feed/sample news overwrite kar degi, jab tak aap khud remove na karein.</p>
+<button class="btn gold" type="button" id="clearBtn">Meri Saari News Hatao</button>
+<div id="adminList"></div>
+<p class="meta">Rule: Aapki news sab visitors ko dikhegi aur 48 ghante sab se oopar rahegi. 48 ghante baad khud auto-erase ho jayegi aur feed khabrain chalti rahengi. Token kisi ko na dein, chat mein kabhi na bhejein.</p>
 </form>
 </div>
 </div></section>
@@ -268,53 +283,159 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer p,fo
 
 <script>
 'use strict';
-/* Pas-e-Parda - Vanilla JS | IDs: dateNow,darkBtn,burger,menu,tickerText,heroBadge,heroTitle,heroText,heroTime,sideNews,tabs,newsGrid,liveGrid,articleList,adminForm,aType,aCat,aTitle,aText,aImg,clearBtn,floatBtn,dragLogo,toast */
+/* Pas-e-Parda — feed news.json se (GitHub Actions har 30 min refresh),
+   admin news admin-news.json se (48 ghante top, phir auto-erase) */
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const H48=48*60*60*1000;
+const REPO='shehzadtk1000-dot/pas-e-parda';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeImg=u=>{try{const x=new URL(u);return['http:','https:'].includes(x.protocol)?x.href:''}catch{return''}};
-function toast(msg){try{const t=$('#toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}catch(e){console.warn(e)}}
+const FALLBACK_IMG='https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900&q=80';
+function toast(msg){try{const t=$('#toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200)}catch(e){console.warn(e)}}
 window.toast=toast;
+function timeAgo(ts){if(!ts)return'';const m=Math.max(1,Math.round((Date.now()-ts)/60000));if(m<60)return m+' minute pehle';const h=Math.round(m/60);if(h<24)return h+' ghante pehle';return Math.round(h/24)+' din pehle'}
 
-const sample=[
-{type:'Local News',cat:'Tank District',title:'ٹانک میں ترقیاتی کاموں کا جائزہ، عوام کو سہولت کی امید',text:'Tank District mein local masail aur taraqqiati kamon par Pas-e-Parda ki khaas report.',img:'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=900&q=80',time:'1 hour ago'},
-{type:'Local News',cat:'South Waziristan',title:'جنوبی وزیرستان میں تعلیم اور صحت کی سہولتوں پر توجہ',text:'South Waziristan ke awam ke masail aur sarkari iqdamat ki tafseel.',img:'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=900&q=80',time:'2 hours ago'},
-{type:'Local News',cat:'North Waziristan',title:'شمالی وزیرستان کی تازہ صورتحال، مقامی آوازیں',text:'North Waziristan se ground report aur awami raye.',img:'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&q=80',time:'3 hours ago'},
-{type:'Local News',cat:'D.I. Khan Division',title:'ڈیرہ اسماعیل خان ڈویژن میں موسم اور ٹریفک اپڈیٹ',text:'D.I. Khan Division ke liye mausam, safar aur aham elaanat.',img:'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=900&q=80',time:'4 hours ago'},
-{type:'Local News',cat:'Pakistan',title:'پاکستان بھر سے اہم قومی خبریں ایک نظر میں',text:'Mulk bhar ki bari khabrain mukhtasar andaz mein.',img:'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&q=80',time:'5 hours ago'},
-{type:'Article',cat:'Tank District',title:'پسِ پردہ: مقامی صحافت کیوں ضروری ہے؟',text:'Chhote shehron ki awaz baray media tak pohanchana hi Pas-e-Parda ka maqsad hai.',img:'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900&q=80',time:'Today'}];
+let adminNews=[];   // Methue ki news, 48h ke andar wali
+let feedNews=[];    // news.json ki khabrain
+let feedUpdated='';
 
-function getMyNews(){
+async function loadData(){
  try{
-  const raw=localStorage.getItem('pp-news'); if(!raw)return null;
-  const n=JSON.parse(raw);
-  if(!n||typeof n.title!=='string'||!Number.isFinite(n.createdAt))throw new Error('Invalid saved news');
-  if(Date.now()-n.createdAt>H48){localStorage.removeItem('pp-news');return null} /* 48h: feed/sample overwrites */
-  return n;
- }catch(e){console.warn('Saved news cleared:',e);try{localStorage.removeItem('pp-news')}catch{} return null}
+  const bust='?t='+Date.now();
+  const [a,f]=await Promise.allSettled([
+    fetch('admin-news.json'+bust).then(r=>r.ok?r.json():[]),
+    fetch('news.json'+bust).then(r=>r.ok?r.json():{items:[]})
+  ]);
+  const rawAdmin=a.status==='fulfilled'&&Array.isArray(a.value)?a.value:[];
+  adminNews=rawAdmin.filter(n=>n&&typeof n.title==='string'&&Number.isFinite(n.createdAt)&&Date.now()-n.createdAt<=H48)
+                     .sort((x,y)=>y.createdAt-x.createdAt);
+  const fj=f.status==='fulfilled'?f.value:{items:[]};
+  feedNews=Array.isArray(fj.items)?fj.items:[];
+  feedUpdated=fj.updatedAt||'';
+ }catch(e){console.warn(e)}
+ render(currentCat());
+ renderFeed(currentFeed());
+ renderAdminList();
 }
-function cardHTML(n){
- const img=safeImg(n.img)||sample[0].img;
- return `<article class="card"><img src="${esc(img)}" alt="${esc(n.cat)} news" width="900" height="506" loading="lazy" onerror="this.src='${sample[0].img}'"><div class="pad"><span class="badge">${esc(n.cat)}</span> <span class="badge gold">${esc(n.type)}</span><h3 class="ur">${esc(n.title)}</h3><p>${esc(n.text)}</p><p class="meta">✍️ Pas-e-Parda Team • ${esc(n.time||'Just now')}</p></div></article>`;
+
+function adminCard(n){
+ const img=safeImg(n.img)||FALLBACK_IMG;
+ return `<article class="card"><img src="${esc(img)}" alt="${esc(n.cat)} news" width="900" height="506" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div class="pad"><span class="badge">${esc(n.cat)}</span> <span class="badge gold">${esc(n.type)}</span><h3 class="ur">${esc(n.title)}</h3><p class="ur">${esc(n.text)}</p><p class="meta">✍️ Pas-e-Parda Team • ${esc(timeAgo(n.createdAt))}</p></div></article>`;
 }
+function feedCard(n){
+ const img=safeImg(n.img);
+ return `<article class="card feed-card" data-link="${esc(n.link)}">${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div class="pad"><span class="badge">${esc(n.cat)}</span> <span class="badge navy">${esc(n.source)}</span><h3 class="ur">${esc(n.title)}</h3><p class="ur">${esc((n.text||'').slice(0,180))}</p><p class="meta">${esc(timeAgo(n.ts))} • Mukammal khabar ke liye tap karein</p></div></article>`;
+}
+const currentCat=()=>document.querySelector('#tabs .tab.active')?.dataset.cat||'All';
+const currentFeed=()=>document.querySelector('#feedTabs .tab.active')?.dataset.feed||'All';
+
 function render(cat='All'){
  try{
-  const mine=getMyNews(), list=mine?[mine,...sample]:[...sample];
-  if(mine?.type==='Breaking News'&&$('#tickerText'))$('#tickerText').innerHTML=`<span class="ur">${esc(mine.title)} &nbsp;•&nbsp; Pas-e-Parda Team</span>`;
-  if(mine?.type==='Headline'){
-    if($('#heroTitle'))$('#heroTitle').textContent=mine.title;
-    if($('#heroText'))$('#heroText').textContent=mine.text;
-    if($('#heroBadge'))$('#heroBadge').textContent=mine.cat.toUpperCase();
-    if($('#heroTime'))$('#heroTime').textContent='Just now';
+  // Ticker: admin breaking/headline sab se pehle, warna taza feed headlines
+  const breaking=adminNews.filter(n=>n.type==='Breaking News'||n.type==='Headline');
+  const tickItems=breaking.length?breaking.map(n=>n.title):feedNews.slice(0,6).map(n=>n.title);
+  if(tickItems.length&&$('#tickerText'))
+    $('#tickerText').innerHTML=`<span class="ur">${tickItems.map(esc).join(' &nbsp;•&nbsp; ')} &nbsp;•&nbsp; Pas-e-Parda</span>`;
+  // Hero: admin headline/breaking top par, warna sab se taza feed khabar
+  const heroAdmin=adminNews.find(n=>n.type==='Headline'||n.type==='Breaking News')||adminNews[0];
+  const hero=heroAdmin||feedNews[0];
+  if(hero){
+    if($('#heroTitle'))$('#heroTitle').textContent=hero.title;
+    if($('#heroText'))$('#heroText').textContent=hero.text||'';
+    if($('#heroBadge'))$('#heroBadge').textContent=(heroAdmin?hero.type:hero.cat||'HEADLINE').toUpperCase();
+    if($('#heroTime'))$('#heroTime').textContent=timeAgo(heroAdmin?hero.createdAt:hero.ts);
+    const hi=document.querySelector('.main-news img');
+    if(hi&&safeImg(hero.img))hi.src=safeImg(hero.img);
   }
-  const filtered=list.filter(n=>cat==='All'||n.cat===cat);
-  if($('#newsGrid'))$('#newsGrid').innerHTML=filtered.length?filtered.map(cardHTML).join(''):'<p>Is category mein abhi news nahi.</p>';
-  if($('#sideNews'))$('#sideNews').innerHTML=list.slice(0,4).map(n=>`<article class="card"><img src="${esc(safeImg(n.img)||sample[0].img)}" alt="" width="96" height="76" loading="lazy"><div><span class="badge">${esc(n.cat)}</span><h3 class="ur">${esc(n.title)}</h3><p class="meta">${esc(n.time||'Just now')}</p></div></article>`).join('');
-  const arts=list.filter(n=>n.type==='Article');
-  if(arts.length&&$('#articleList'))$('#articleList').innerHTML=arts.map(n=>`<h3 class="ur">${esc(n.title)}</h3><p>${esc(n.text)}</p><p class="meta">Pas-e-Parda Team</p><hr style="border-color:var(--border);margin:14px 0">`).join('');
- }catch(e){console.error(e);toast('News load nahi ho saki, page refresh karein')}
+  // Side: admin pehle, phir feed
+  const side=[...adminNews.map(n=>({title:n.title,cat:n.cat,img:n.img,ts:n.createdAt})),
+              ...feedNews.map(n=>({title:n.title,cat:n.cat,img:n.img,ts:n.ts}))].slice(0,4);
+  if($('#sideNews'))$('#sideNews').innerHTML=side.map(n=>`<article class="card"><img src="${esc(safeImg(n.img)||FALLBACK_IMG)}" alt="" width="96" height="76" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"><div><span class="badge">${esc(n.cat)}</span><h3 class="ur">${esc(n.title)}</h3><p class="meta">${esc(timeAgo(n.ts))}</p></div></article>`).join('');
+  // Local grid: admin news hamesha oopar, phir us category ki feed khabrain
+  const mine=adminNews.filter(n=>cat==='All'||n.cat===cat);
+  const feeds=feedNews.filter(n=>cat==='All'||n.cat===cat).slice(0,9);
+  const html=mine.map(adminCard).join('')+feeds.map(feedCard).join('');
+  if($('#newsGrid'))$('#newsGrid').innerHTML=html||'<p class="meta">Is category mein abhi khabar nahi — feed har 30 minute refresh hoti hai.</p>';
+  // Articles: admin article type
+  const arts=adminNews.filter(n=>n.type==='Article');
+  if($('#articleList'))$('#articleList').innerHTML=arts.length
+    ? arts.map(n=>`<h3 class="ur">${esc(n.title)}</h3><p class="ur">${esc(n.text)}</p><p class="meta">Pas-e-Parda Team • ${esc(timeAgo(n.createdAt))}</p><hr style="border-color:var(--border);margin:14px 0">`).join('')
+    : '<p class="ur">یہاں آپ کے مضامین شائع ہوں گے۔</p>';
+ }catch(e){console.error(e)}
 }
+
+function renderFeed(key='All'){
+ const grid=$('#feedGrid'),st=$('#feedStatus');if(!grid)return;
+ const items=(key==='All'?feedNews:feedNews.filter(n=>n.source===key)).slice(0,12);
+ if(st)st.textContent=items.length
+   ? (key==='All'?'Sab sources':key)+' • '+items.length+' taza khabrain'+(feedUpdated?' • Aakhri refresh: '+new Date(feedUpdated).toLocaleTimeString('en-PK',{hour:'2-digit',minute:'2-digit'}):'')+' • Feed har 30 minute khud refresh hoti hai'
+   : 'Feed khabrain abhi load nahi huin — chand minute baad page refresh karein.';
+ grid.innerHTML=items.map(feedCard).join('');
+}
+
+/* ---------- Admin: GitHub API se admin-news.json update ---------- */
+const b64encode=s=>btoa(unescape(encodeURIComponent(s)));
+const b64decode=s=>decodeURIComponent(escape(atob(s.replace(/
+/g,''))));
+function getToken(){try{return localStorage.getItem('pp-token')||''}catch{return''}}
+async function ghAdminFile(token){
+ const r=await fetch(`https://api.github.com/repos/${REPO}/contents/admin-news.json`,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+ if(!r.ok)throw new Error('GitHub '+r.status);
+ const j=await r.json();
+ let list=[];try{list=JSON.parse(b64decode(j.content))}catch{}
+ return {sha:j.sha,list:Array.isArray(list)?list:[]};
+}
+async function ghSaveAdmin(token,list,sha,msg){
+ const r=await fetch(`https://api.github.com/repos/${REPO}/contents/admin-news.json`,{
+  method:'PUT',
+  headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},
+  body:JSON.stringify({message:msg,content:b64encode(JSON.stringify(list,null,1)),sha,branch:'main'})});
+ if(!r.ok)throw new Error('GitHub '+r.status);
+}
+function renderAdminList(){
+ const box=$('#adminList');if(!box)return;
+ box.innerHTML=adminNews.length
+  ? '<p class="meta" style="margin-top:10px"><b>Aapki live news ('+adminNews.length+'):</b></p>'+adminNews.map(n=>`<p class="meta ur" style="display:flex;justify-content:space-between;gap:8px;align-items:center">${esc(n.title)} <button type="button" class="btn gold" style="padding:6px 12px" data-del="${esc(n.id)}">Hatao</button></p>`).join('')
+  : '<p class="meta" style="margin-top:10px">Abhi aapki koi news live nahi.</p>';
+}
+async function publishNews(e){
+ e.preventDefault();
+ const title=$('#aTitle').value.trim(),text=$('#aText').value.trim(),imgRaw=$('#aImg').value.trim();
+ if(title.length<5)return toast('⚠️ Title kam az kam 5 characters likhen');
+ if(text.length<10)return toast('⚠️ News detail kam az kam 10 characters likhen');
+ if(imgRaw&&!safeImg(imgRaw))return toast('⚠️ Image URL sahi nahi, https:// se shuru karein');
+ let token=$('#aToken').value.trim()||getToken();
+ if(!token)return toast('⚠️ Pehle GitHub Token likhen (sirf pehli dafa)');
+ try{
+  toast('⏳ Publish ho rahi hai...');
+  const {sha,list}=await ghAdminFile(token);
+  const fresh=list.filter(n=>n&&Number.isFinite(n.createdAt)&&Date.now()-n.createdAt<=H48);
+  fresh.unshift({id:'n'+Date.now(),type:$('#aType').value,cat:$('#aCat').value,title,text,img:safeImg(imgRaw),createdAt:Date.now()});
+  await ghSaveAdmin(token,fresh,sha,'Admin news: '+title.slice(0,60));
+  try{localStorage.setItem('pp-token',token)}catch{}
+  e.target.reset();$('#aToken').value='';
+  toast('✅ News publish ho gayi — sab visitors ko dikhegi, 48 ghante top par');
+  setTimeout(loadData,4000);
+ }catch(err){console.error(err);toast('❌ Publish nahi hui — token check karein ('+err.message+')')}
+}
+async function deleteAdmin(id){
+ const token=getToken()||$('#aToken').value.trim();
+ if(!token)return toast('⚠️ Pehle GitHub Token likhen');
+ try{
+  toast('⏳ Hata raha hon...');
+  const {sha,list}=await ghAdminFile(token);
+  const next=id?list.filter(n=>n.id!==id):[];
+  await ghSaveAdmin(token,next,sha,id?'Admin news hatayi':'Admin news saaf');
+  toast('✅ Ho gaya');setTimeout(loadData,4000);
+ }catch(err){console.error(err);toast('❌ Nahi hata — token check karein ('+err.message+')')}
+}
+
+const CHANNELS=[
+ ['Geo News','https://www.geo.tv/'],['ARY News','https://arynews.tv/'],
+ ['Dunya News','https://dunyanews.tv/'],['Express News','https://www.express.pk/'],
+ ['Samaa TV','https://www.samaa.tv/'],['UrduPoint','https://www.urdupoint.com/']];
+
 function init(){
  try{
   if($('#dateNow'))$('#dateNow').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -322,31 +443,29 @@ function init(){
   $('#darkBtn')?.addEventListener('click',()=>{const on=document.body.classList.toggle('dark');try{localStorage.setItem('pp-dark',on?'1':'0')}catch{} toast(on?'🌙 Dark mode ON':'☀️ Light mode ON')});
   $('#burger')?.addEventListener('click',()=>$('#menu')?.classList.toggle('open'));
   $$('.menu a').forEach(a=>a.addEventListener('click',()=>$('#menu')?.classList.remove('open')));
-  $$('.tab').forEach(btn=>btn.addEventListener('click',()=>{$$('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');render(btn.dataset.cat||'All')}));
-  if($('#liveGrid'))$('#liveGrid').innerHTML=Array.from({length:24},(_,i)=>`<div class="channel" role="button" tabindex="0" data-channel="${i+1}"><div class="play">▶</div><b>Channel ${i+1}</b><br><small>Live TV Slot</small></div>`).join('');
-  $('#liveGrid')?.addEventListener('click',e=>{const c=e.target.closest('.channel');if(c)toast(`Channel ${c.dataset.channel} ka link jald add hoga`)});
-  $('#adminForm')?.addEventListener('submit',e=>{
-   e.preventDefault();
-   try{
-    const title=$('#aTitle').value.trim(), text=$('#aText').value.trim(), imgRaw=$('#aImg').value.trim();
-    if(title.length<5)return toast('⚠️ Title kam az kam 5 characters likhen');
-    if(text.length<10)return toast('⚠️ News detail kam az kam 10 characters likhen');
-    if(imgRaw&&!safeImg(imgRaw))return toast('⚠️ Image URL sahi nahi, https:// se shuru karein');
-    const news={type:$('#aType').value,cat:$('#aCat').value,title,text,img:safeImg(imgRaw),time:'Just now',createdAt:Date.now()};
-    localStorage.setItem('pp-news',JSON.stringify(news));
-    render(document.querySelector('.tab.active')?.dataset.cat||'All');
-    e.target.reset(); toast('✅ News publish ho gayi — 48 hours valid');
-    window.scrollTo({top:0,behavior:'smooth'});
-   }catch(err){console.error(err);toast('❌ Save nahi ho saka, browser storage check karein')}
+  $$('#tabs .tab').forEach(btn=>btn.addEventListener('click',()=>{$$('#tabs .tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');render(btn.dataset.cat)}));
+  $$('#feedTabs .tab').forEach(btn=>btn.addEventListener('click',()=>{$$('#feedTabs .tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderFeed(btn.dataset.feed)}));
+  if($('#liveGrid'))$('#liveGrid').innerHTML=CHANNELS.map(([name,url])=>`<a class="channel" href="${url}" target="_blank" rel="noopener"><div class="play">▶</div><b>${name}</b><br><small>Official Website ↗</small></a>`).join('');
+  document.addEventListener('click',e=>{
+    const c=e.target.closest('.feed-card');
+    if(c&&c.dataset.link)window.open(c.dataset.link,'_blank','noopener');
+    const d=e.target.closest('[data-del]');
+    if(d)deleteAdmin(d.dataset.del);
   });
-  $('#clearBtn')?.addEventListener('click',()=>{try{localStorage.removeItem('pp-news')}catch{} render();toast('Aapki news remove ho gayi')});
-  render();
+  // Admin panel sirf #admin link se khulta hai, aam visitor ko nazar nahi aata
+  const showAdmin=()=>{const p=$('#admin');if(p&&location.hash==='#admin'){p.style.display='';p.scrollIntoView({behavior:'smooth'})}};
+  window.addEventListener('hashchange',showAdmin);showAdmin();
+  if(getToken()&&$('#aToken'))$('#aToken').placeholder='GitHub Token save hai — dobara likhne ki zaroorat nahi';
+  $('#adminForm')?.addEventListener('submit',publishNews);
+  $('#clearBtn')?.addEventListener('click',()=>deleteAdmin(null));
+  loadData();
+  setInterval(loadData,30*60*1000); // khula page bhi har 30 minute taza khabrain le aata hai
   drag($('#floatBtn'),()=>window.scrollTo({top:0,behavior:'smooth'}));
   drag($('#dragLogo'));
  }catch(e){console.error('Init error:',e)}
 }
 function drag(el,onClick){
- if(!el)return; let down=false,moved=false,sx=0,sy=0,ox=0,oy=0;
+ if(!el)return;let down=false,moved=false,sx=0,sy=0,ox=0,oy=0;
  el.addEventListener('pointerdown',e=>{down=true;moved=false;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;try{el.setPointerCapture(e.pointerId)}catch{}});
  el.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
   if(moved&&el.id==='floatBtn'){el.style.left=Math.max(0,Math.min(innerWidth-70,ox+dx))+'px';el.style.top=Math.max(0,Math.min(innerHeight-70,oy+dy))+'px';el.style.right='auto';el.style.bottom='auto'}});
@@ -354,60 +473,6 @@ function drag(el,onClick){
  el.addEventListener('pointercancel',()=>down=false);
 }
 document.addEventListener('DOMContentLoaded',init);
-
-/* FEED NEWS SYSTEM - khabar isi website par */
-const FEEDS={
- geo:{name:'Geo News Urdu',urls:['https://news.google.com/rss/search?q=site:geonewsurdu.tv&hl=ur&gl=PK&ceid=PK:ur','https://www.geonewsurdu.tv/rss/1/1']},
- ary:{name:'ARY News Urdu',urls:['https://urdu.arynews.tv/feed/','https://news.google.com/rss/search?q=site:urdu.arynews.tv&hl=ur&gl=PK&ceid=PK:ur']},
- dunya:{name:'Dunya News Urdu',urls:['https://news.google.com/rss/search?q=site:urdu.dunyanews.tv&hl=ur&gl=PK&ceid=PK:ur','https://urdu.dunyanews.tv/rss/latest']},
- express:{name:'Express News',urls:['https://www.express.pk/feed/','https://news.google.com/rss/search?q=site:express.pk&hl=ur&gl=PK&ceid=PK:ur']},
- urdupoint:{name:'UrduPoint',urls:['https://news.google.com/rss/search?q=site:urdupoint.com&hl=ur&gl=PK&ceid=PK:ur']}
-};
-let feedItems=[];
-const stripHTML=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.trim()};
-async function fetchFeed(key){
- const f=FEEDS[key],grid=$('#feedGrid'),st=$('#feedStatus');
- if(!grid)return; st.textContent=f.name+' se taza khabrain load ho rahi hain...';grid.innerHTML='';
- try{
-  let items=[];let lastErr=null;
-  for(const feedUrl of f.urls){try{
-   const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feedUrl));
-   const j=await r.json(); if(j.status!=='ok')throw new Error('rss2json fail');
-   items=j.items.map(x=>({title:x.title,link:x.link,date:x.pubDate,img:x.thumbnail||x.enclosure?.link||'',text:stripHTML(x.content||x.description)}));
-  }catch(e1){
-   const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feedUrl));
-   const xml=new DOMParser().parseFromString(await r.text(),'text/xml');
-   items=[...xml.querySelectorAll('item')].slice(0,12).map(x=>({
-    title:x.querySelector('title')?.textContent||'',link:x.querySelector('link')?.textContent||'',
-    date:x.querySelector('pubDate')?.textContent||'',
-    img:x.querySelector('enclosure')?.getAttribute('url')||'',
-    text:stripHTML(x.querySelector('description')?.textContent||'')}));
-  }
-  if(items.length)break; }catch(e){lastErr=e;items=[]} }
-  if(!items.length)throw lastErr||new Error('empty feed');
-  feedItems=items.slice(0,12);
-  st.textContent=f.name+' • '+feedItems.length+' taza khabrain • Khabar par tap karein, detail yahin khulegi';
-  grid.innerHTML=feedItems.map((n,i)=>`<article class="card feed-card" data-i="${i}">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div class="pad"><span class="badge">${esc(f.name)}</span><h3 class="ur">${esc(n.title)}</h3><p class="ur">${esc(n.text.slice(0,180))}...</p><p class="meta">${esc(n.date||'')} • Detail parhne ke liye tap karein</p></div></article>`).join('');
- }catch(e){
-  console.warn(e);st.innerHTML=f.name+' feed abhi load nahi ho saki. Internet check karke dobara tab dabayen. <a href="'+f.url+'" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Official feed ↗</a>';
- }
-}
-function openFeedNews(i,source){
- const n=feedItems[i];if(!n)return;
- $('#modalImg').src=n.img||'';$('#modalImg').style.display=n.img?'block':'none';
- $('#modalSource').textContent=source;$('#modalTitle').textContent=n.title;
- $('#modalDate').textContent=n.date||'';$('#modalText').textContent=n.text||'Is khabar ki tafseel feed mein nahi ayi.';
- $('#modalLink').href=n.link||'#';$('#newsModal').classList.add('open');document.body.style.overflow='hidden';
-}
-document.addEventListener('DOMContentLoaded',()=>{
- let current='ary';
- $$('#feedTabs .tab').forEach(b=>b.onclick=()=>{$$('#feedTabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.feed;fetchFeed(current)});
- $('#feedGrid')?.addEventListener('click',e=>{const c=e.target.closest('.feed-card');if(c)openFeedNews(+c.dataset.i,FEEDS[current].name)});
- const close=()=>{$('#newsModal').classList.remove('open');document.body.style.overflow=''};
- $('#modalClose')?.addEventListener('click',close);
- $('#newsModal')?.addEventListener('click',e=>{if(e.target.id==='newsModal')close()});
- fetchFeed('ary');
-});
 </script>
 </body>
 </html>
