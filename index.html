@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pas-e-Parda | پسِ پردہ - Tank, Waziristan, D.I. Khan News</title>
+<meta name="description" content="Pas-e-Parda News Channel - Tank District, South Waziristan, North Waziristan, D.I. Khan Division ki taza tareen khabrain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--red:#D90429;--red2:#FF2E4D;--navy:#0B1D3A;--navy2:#12294f;--gold:#FFC300;
+--bg:#F8FAFF;--card:#ffffff;--text:#111827;--muted:#64748b;--border:#e2e8f0;
+--shadow:0 10px 30px rgba(11,29,58,.12);--radius:18px;
+--font-en:'Poppins',sans-serif;--font-body:'Inter',sans-serif;--font-ur:'Noto Nastaliq Urdu',serif;
+}
+body.dark{--bg:#070D1A;--card:#111C33;--text:#F1F5F9;--muted:#94a3b8;--border:#1e293b;--shadow:0 10px 30px rgba(0,0,0,.45)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);overflow-x:hidden;transition:.3s}
+a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+.ur{font-family:var(--font-ur);line-height:2.1}
+.wrap{width:min(1200px,94%);margin:auto}
+/* floating background */
+.orb{position:fixed;border-radius:50%;filter:blur(50px);opacity:.35;z-index:-1;animation:float 9s ease-in-out infinite}
+.orb1{width:280px;height:280px;background:#38bdf8;top:-60px;left:-60px}
+.orb2{width:240px;height:240px;background:var(--gold);bottom:10%;right:-70px;animation-delay:2s}
+.orb3{width:180px;height:180px;background:var(--red2);top:45%;left:-80px;animation-delay:4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
+/* topbar */
+.topbar{background:var(--navy);color:#fff;font-size:13px;padding:8px 0}
+.topbar .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.live-dot{display:inline-block;width:9px;height:9px;background:var(--red2);border-radius:50%;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+/* header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;cursor:grab;user-select:none;touch-action:none}
+.logo-mark{width:58px;height:58px;flex:0 0 58px;border-radius:18px;background:linear-gradient(135deg,var(--navy),var(--red));display:grid;place-items:center;color:#fff;font-size:28px;box-shadow:var(--shadow);animation:float 4s ease-in-out infinite;position:relative;overflow:hidden}
+.logo-mark:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.55),transparent 70%);animation:shine 2.8s infinite}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.logo h1{font-family:var(--font-en);font-size:26px;line-height:1;color:var(--navy)}body.dark .logo h1{color:#fff}
+.logo h1 span{color:var(--red)} .logo small{color:var(--muted);font-weight:600;letter-spacing:1px}
+.menu{display:flex;gap:20px;font-family:var(--font-en);font-weight:600;font-size:15px}
+.menu a:hover{color:var(--red)}
+.actions{display:flex;gap:8px}.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:19px;cursor:pointer}
+.icon-btn:hover{background:var(--red);color:#fff}.burger{display:none}
+/* ticker */
+.ticker{background:var(--red);color:#fff;display:flex;align-items:stretch;overflow:hidden}
+.ticker b{background:var(--navy);padding:10px 16px;white-space:nowrap;font-family:var(--font-en)}
+.ticker-track{display:flex;align-items:center;white-space:nowrap;animation:tick 28s linear infinite;padding-left:20px}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-60%)}}
+/* hero */
+.hero{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;padding:22px 0}
+.main-news,.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.main-news img{height:360px;width:100%;object-fit:cover}
+.pad{padding:18px}.badge{display:inline-block;background:var(--red);color:#fff;padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700}
+.badge.gold{background:var(--gold);color:#111}.badge.navy{background:var(--navy)}
+.main-news h2{font-size:30px;line-height:1.9;margin:8px 0}
+.meta{color:var(--muted);font-size:13px}
+.side{display:grid;gap:14px}.side .card{display:flex;gap:12px;padding:12px;align-items:center}
+.side img{width:96px;height:76px;object-fit:cover;border-radius:12px}
+.side h3{font-size:16px;line-height:1.9}
+section{padding:26px 0}.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.sec-head h2{font-family:var(--font-en);font-size:26px}.sec-head h2 span{color:var(--red)}
+.tabs{display:flex;gap:9px;overflow:auto;padding-bottom:8px}
+.tab{border:1px solid var(--border);background:var(--card);color:var(--text);padding:10px 16px;border-radius:99px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab.active,.tab:hover{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card img{height:190px;width:100%;object-fit:cover}.card h3{font-size:19px;line-height:1.9;margin:8px 0}
+.card p{color:var(--muted);line-height:1.7;font-size:14px}.card:hover{transform:translateY(-4px)} .card{transition:.25s}
+/* live tv */
+.live-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.channel{background:linear-gradient(145deg,var(--navy),var(--navy2));color:#fff;border-radius:16px;padding:22px 14px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.15)}
+.channel:hover{outline:2px solid var(--gold);transform:translateY(-3px)}
+.channel .play{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:20px}
+.channel small{color:#cbd5e1}
+/* feed + form */
+.feed{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.feed a{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;text-align:center;font-weight:800;font-family:var(--font-en)}
+.feed a:hover{border-color:var(--red);color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+form{display:grid;gap:12px}input,select,textarea{width:100%;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit}
+.btn{background:var(--red);color:#fff;border:0;padding:14px 20px;border-radius:12px;font-weight:800;cursor:pointer;font-family:var(--font-en)}
+.btn:hover{background:var(--navy)} .btn.gold{background:var(--gold);color:#111}
+footer{background:var(--navy);color:#fff;padding:36px 0 90px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer p,footer a{color:#cbd5e1;line-height:2}
+/* floating movable */
+#floatBtn{position:fixed;right:18px;bottom:22px;z-index:99;width:62px;height:62px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--red),var(--gold));color:#fff;font-size:26px;box-shadow:var(--shadow);cursor:grab;touch-action:none;animation:float 3.5s ease-in-out infinite}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:100}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.hero,.two{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.live-grid{grid-template-columns:repeat(3,1fr)}.feed{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){
+.menu{display:none;position:absolute;top:100%;left:3%;right:3%;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;flex-direction:column;box-shadow:var(--shadow)}
+.menu.open{display:flex}.burger{display:block}.logo h1{font-size:21px}.logo-mark{width:50px;height:50px;flex-basis:50px}
+.main-news img{height:230px}.main-news h2{font-size:23px}.grid{grid-template-columns:1fr}.live-grid{grid-template-columns:repeat(2,1fr)}
+.feed{grid-template-columns:repeat(2,1fr)}footer .wrap{grid-template-columns:1fr}.topbar{font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+
+<div class="topbar"><div class="wrap">
+<span id="dateNow">Friday, 1 January 2027</span>
+<span><span class="live-dot"></span> LIVE &nbsp; Tank • South Waziristan • North Waziristan • D.I. Khan</span>
+</div></div>
+
+<header><div class="wrap nav">
+<a class="logo" id="dragLogo" href="#home" aria-label="Pas-e-Parda Home">
+<span class="logo-mark">👁️</span>
+<span><h1>Pas-e-<span>Parda</span></h1><small class="ur">پسِ پردہ نیوز</small></span>
+</a>
+<nav class="menu" id="menu">
+<a href="#home">Home</a><a href="#latest">Latest News</a><a href="#local">Local</a>
+<a href="#live">Live TV</a><a href="#articles">Articles</a><a href="#admin">Admin</a><a href="#contact">Contact</a>
+</nav>
+<div class="actions">
+<button class="icon-btn" id="darkBtn" aria-label="Dark mode">🌙</button>
+<button class="icon-btn burger" id="burger" aria-label="Menu">☰</button>
+</div>
+</div></header>
+
+<div class="ticker"><b>🔴 BREAKING</b><div class="ticker-track" id="tickerText">
+<span class="ur">پسِ پردہ میں خوش آمدید — ٹانک، جنوبی وزیرستان، شمالی وزیرستان اور ڈیرہ اسماعیل خان ڈویژن کی ہر خبر سب سے پہلے &nbsp;•&nbsp; Pas-e-Parda Team</span>
+</div></div>
+
+<main class="wrap" id="home">
+<div class="hero">
+<article class="main-news">
+<img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200&q=80" alt="Pas-e-Parda main news" width="1200" height="675">
+<div class="pad"><span class="badge" id="heroBadge">HEADLINE</span>
+<h2 class="ur" id="heroTitle">پسِ پردہ نیوز چینل کا آغاز — ٹانک اور وزیرستان کی آواز اب ہر موبائل تک</h2>
+<p id="heroText">Tank District, South Waziristan, North Waziristan aur D.I. Khan Division ki local khabrain, breaking updates aur articles ek hi jagah.</p>
+<p class="meta">✍️ Pas-e-Parda Team &nbsp;•&nbsp; <span id="heroTime">Just now</span></p></div>
+</article>
+<aside class="side" id="sideNews"></aside>
+</div>
+
+<section id="local">
+<div class="sec-head"><h2>Local <span>News</span></h2><span class="ur">مقامی خبریں</span></div>
+<div class="tabs" id="tabs">
+<button class="tab active" data-cat="All">All</button>
+<button class="tab" data-cat="Tank District">Tank District</button>
+<button class="tab" data-cat="South Waziristan">South Waziristan</button>
+<button class="tab" data-cat="North Waziristan">North Waziristan</button>
+<button class="tab" data-cat="D.I. Khan Division">D.I. Khan Division</button>
+<button class="tab" data-cat="Pakistan">Pakistan</button>
+</div>
+<div class="grid" id="newsGrid"></div>
+</section>
+
+<section id="live">
+<div class="sec-head"><h2>Live <span>TV</span></h2><span class="badge">● 24 CHANNEL SLOTS</span></div>
+<p class="meta" style="margin-bottom:14px">Channel links baad mein add honge. Abhi har card ready hai, click par message ayega.</p>
+<div class="live-grid" id="liveGrid"></div>
+</section>
+
+<section>
+<div class="sec-head"><h2>News <span>Feed</span></h2><span class="ur">قومی خبریں</span></div>
+<div class="feed">
+<a href="https://www.geonewsurdu.tv/" target="_blank" rel="noopener">Geo News Urdu ↗</a>
+<a href="https://urdu.arynews.tv/" target="_blank" rel="noopener">ARY News Urdu ↗</a>
+<a href="https://urdu.dunyanews.tv/" target="_blank" rel="noopener">Dunya News ↗</a>
+<a href="https://www.express.pk/sports/" target="_blank" rel="noopener">Express Sports ↗</a>
+<a href="https://www.urdupoint.com/" target="_blank" rel="noopener">UrduPoint ↗</a>
+</div>
+</section>
+
+<section id="articles"><div class="two">
+<div class="card pad">
+<div class="sec-head"><h2>Articles</h2><span class="badge gold">مضامین</span></div>
+<div id="articleList"><p class="ur">یہاں آپ کے مضامین شائع ہوں گے۔ Admin panel سے article add karein.</p></div>
+</div>
+
+<div class="card pad" id="admin">
+<div class="sec-head"><h2>Admin <span style="color:var(--red)">Panel</span></h2><span class="badge navy">48 HOURS</span></div>
+<form id="adminForm">
+<select id="aType" required>
+<option value="Headline">Headline</option><option value="Breaking News">Breaking News</option>
+<option value="Local News" selected>Local News</option><option value="Article">Article</option>
+</select>
+<select id="aCat" required>
+<option>Tank District</option><option>South Waziristan</option>
+<option>North Waziristan</option><option>D.I. Khan Division</option><option>Pakistan</option>
+</select>
+<input id="aTitle" placeholder="News Title / خبر کا عنوان" required>
+<textarea id="aText" rows="4" placeholder="News detail likhen..." required></textarea>
+<input id="aImg" placeholder="Image URL (optional)">
+<button class="btn" type="submit">🚀 Publish News</button>
+<button class="btn gold" type="button" id="clearBtn">Remove My News</button>
+<p class="meta">Rule: Aapki news 48 hours tak valid rahegi. Uske baad feed/sample news overwrite kar degi, jab tak aap khud remove na karein.</p>
+</form>
+</div>
+</div></section>
+
+<section id="contact"><div class="card pad">
+<div class="sec-head"><h2>Contact</h2><span class="ur">رابطہ</span></div>
+<p class="meta">WhatsApp: — &nbsp;•&nbsp; Facebook: — &nbsp;•&nbsp; YouTube: — &nbsp;•&nbsp; Pas-e-Parda Team</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div><h2>Pas-e-Parda</h2><p class="ur">پسِ پردہ — سچ، سب سے پہلے۔</p><p>Tank • Waziristan • D.I. Khan Division</p></div>
+<div><h3>Sections</h3><p><a href="#latest">Latest</a><br><a href="#live">Live TV</a><br><a href="#articles">Articles</a></p></div>
+<div><h3>Team</h3><p>Pas-e-Parda Team<br>© 2027 Pas-e-Parda</p></div>
+</div></footer>
+
+<button id="floatBtn" aria-label="Back to top, drag to move">↑</button>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)};
+$('#dateNow').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+if(localStorage.getItem('pp-dark')==='1')document.body.classList.add('dark');
+$('#darkBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('pp-dark',document.body.classList.contains('dark')?'1':'0')};
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');
+$$('.menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+
+const sample=[
+{type:'Local News',cat:'Tank District',title:'ٹانک میں ترقیاتی کاموں کا جائزہ، عوام کو سہولت کی امید',text:'Tank District mein local masail aur taraqqiati kamon par Pas-e-Parda ki khaas report.',img:'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=900&q=80',time:'1 hour ago'},
+{type:'Local News',cat:'South Waziristan',title:'جنوبی وزیرستان میں تعلیم اور صحت کی سہولتوں پر توجہ',text:'South Waziristan ke awam ke masail aur sarkari iqdamat ki tafseel.',img:'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=900&q=80',time:'2 hours ago'},
+{type:'Local News',cat:'North Waziristan',title:'شمالی وزیرستان کی تازہ صورتحال، مقامی آوازیں',text:'North Waziristan se ground report aur awami raye.',img:'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&q=80',time:'3 hours ago'},
+{type:'Local News',cat:'D.I. Khan Division',title:'ڈیرہ اسماعیل خان ڈویژن میں موسم اور ٹریفک اپڈیٹ',text:'D.I. Khan Division ke liye mausam, safar aur aham elaanat.',img:'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=900&q=80',time:'4 hours ago'},
+{type:'Local News',cat:'Pakistan',title:'پاکستان بھر سے اہم قومی خبریں ایک نظر میں',text:'Mulk bhar ki bari khabrain mukhtasar andaz mein.',img:'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&q=80',time:'5 hours ago'},
+{type:'Article',cat:'Tank District',title:'پسِ پردہ: مقامی صحافت کیوں ضروری ہے؟',text:'Chhote shehron ki awaz baray media tak pohanchana hi Pas-e-Parda ka maqsad hai.',img:'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900&q=80',time:'Today'}
+];
+function myNews(){
+ try{const n=JSON.parse(localStorage.getItem('pp-news')||'null');
+ if(!n)return null;
+ if(Date.now()-n.createdAt>48*60*60*1000){localStorage.removeItem('pp-news');return null}
+ return n}catch(e){return null}
+}
+function render(cat='All'){
+ const mine=myNews(); let list=mine?[mine,...sample]:[...sample];
+ if(mine){
+   if(mine.type==='Breaking News')$('#tickerText').innerHTML='<span class="ur">'+mine.title+' &nbsp;•&nbsp; Pas-e-Parda Team</span>';
+   if(mine.type==='Headline'){$('#heroTitle').textContent=mine.title;$('#heroText').textContent=mine.text;$('#heroBadge').textContent=mine.cat.toUpperCase()}
+ }
+ const filtered=list.filter(n=>cat==='All'||n.cat===cat);
+ $('#newsGrid').innerHTML=filtered.map(n=>`<article class="card"><img src="${n.img||sample[0].img}" alt="${n.cat} news" width="900" height="506" loading="lazy"><div class="pad"><span class="badge">${n.cat}</span> <span class="badge gold">${n.type}</span><h3 class="ur">${n.title}</h3><p>${n.text}</p><p class="meta">✍️ Pas-e-Parda Team • ${n.time||'Just now'}</p></div></article>`).join('')||'<p>Is category mein abhi news nahi.</p>';
+ $('#sideNews').innerHTML=list.slice(0,4).map(n=>`<article class="card"><img src="${n.img||sample[0].img}" alt="" width="96" height="76"><div><span class="badge">${n.cat}</span><h3 class="ur">${n.title}</h3><p class="meta">${n.time||'Just now'}</p></div></article>`).join('');
+ const arts=list.filter(n=>n.type==='Article');
+ if(arts.length)$('#articleList').innerHTML=arts.map(n=>`<h3 class="ur">${n.title}</h3><p>${n.text}</p><p class="meta">Pas-e-Parda Team</p><hr style="border-color:var(--border);margin:14px 0">`).join('');
+}
+render();
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.cat)});
+
+$('#liveGrid').innerHTML=Array.from({length:24},(_,i)=>`<div class="channel" onclick="toast('Channel ${i+1} ka link jald add hoga')"><div class="play">▶</div><b>Channel ${i+1}</b><br><small>Live TV Slot</small></div>`).join('');
+
+$('#adminForm').onsubmit=e=>{e.preventDefault();
+ const n={type:$('#aType').value,cat:$('#aCat').value,title:$('#aTitle').value.trim(),text:$('#aText').value.trim(),img:$('#aImg').value.trim(),time:'Just now',createdAt:Date.now()};
+ localStorage.setItem('pp-news',JSON.stringify(n));render();e.target.reset();
+ toast('✅ News publish ho gayi — 48 hours valid');window.scrollTo({top:0,behavior:'smooth'});
+};
+$('#clearBtn').onclick=()=>{localStorage.removeItem('pp-news');render();toast('Aapki news remove ho gayi')};
+
+/* draggable floating button + logo */
+function drag(el,clickFn){
+ let down=false,moved=false,sx,sy,ox,oy;
+ el.addEventListener('pointerdown',e=>{down=true;moved=false;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+  if(moved&&el.id==='floatBtn'){el.style.left=(ox+dx)+'px';el.style.top=(oy+dy)+'px';el.style.right='auto';el.style.bottom='auto'}});
+ el.addEventListener('pointerup',()=>{down=false;if(!moved&&clickFn)clickFn()});
+}
+drag($('#floatBtn'),()=>window.scrollTo({top:0,behavior:'smooth'}));
+drag($('#dragLogo'));
+</script>
+</body>
+</html>
