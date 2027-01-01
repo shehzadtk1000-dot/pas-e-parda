@@ -204,8 +204,8 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer p,fo
 <section>
 <div class="sec-head"><h2>News <span>Feed</span></h2><span class="ur">قومی خبریں</span></div>
 <div class="tabs" id="feedTabs">
-<button class="tab active" data-feed="geo">Geo Urdu</button>
-<button class="tab" data-feed="ary">ARY Urdu</button>
+<button class="tab" data-feed="geo">Geo Urdu</button>
+<button class="tab active" data-feed="ary">ARY Urdu</button>
 <button class="tab" data-feed="dunya">Dunya Urdu</button>
 <button class="tab" data-feed="express">Express</button>
 <button class="tab" data-feed="urdupoint">UrduPoint</button>
@@ -357,11 +357,11 @@ document.addEventListener('DOMContentLoaded',init);
 
 /* FEED NEWS SYSTEM - khabar isi website par */
 const FEEDS={
- geo:{name:'Geo News Urdu',url:'https://www.geonewsurdu.tv/rss/1/1'},
- ary:{name:'ARY News Urdu',url:'https://urdu.arynews.tv/feed/'},
- dunya:{name:'Dunya News Urdu',url:'https://urdu.dunyanews.tv/rss/latest'},
- express:{name:'Express News',url:'https://www.express.pk/feed/'},
- urdupoint:{name:'UrduPoint',url:'https://www.urdupoint.com/rss/urdupoint.xml'}
+ geo:{name:'Geo News Urdu',urls:['https://news.google.com/rss/search?q=site:geonewsurdu.tv&hl=ur&gl=PK&ceid=PK:ur','https://www.geonewsurdu.tv/rss/1/1']},
+ ary:{name:'ARY News Urdu',urls:['https://urdu.arynews.tv/feed/','https://news.google.com/rss/search?q=site:urdu.arynews.tv&hl=ur&gl=PK&ceid=PK:ur']},
+ dunya:{name:'Dunya News Urdu',urls:['https://news.google.com/rss/search?q=site:urdu.dunyanews.tv&hl=ur&gl=PK&ceid=PK:ur','https://urdu.dunyanews.tv/rss/latest']},
+ express:{name:'Express News',urls:['https://www.express.pk/feed/','https://news.google.com/rss/search?q=site:express.pk&hl=ur&gl=PK&ceid=PK:ur']},
+ urdupoint:{name:'UrduPoint',urls:['https://news.google.com/rss/search?q=site:urdupoint.com&hl=ur&gl=PK&ceid=PK:ur']}
 };
 let feedItems=[];
 const stripHTML=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.trim()};
@@ -369,13 +369,13 @@ async function fetchFeed(key){
  const f=FEEDS[key],grid=$('#feedGrid'),st=$('#feedStatus');
  if(!grid)return; st.textContent=f.name+' se taza khabrain load ho rahi hain...';grid.innerHTML='';
  try{
-  let items=[];
-  try{
-   const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f.url));
+  let items=[];let lastErr=null;
+  for(const feedUrl of f.urls){try{
+   const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feedUrl));
    const j=await r.json(); if(j.status!=='ok')throw new Error('rss2json fail');
    items=j.items.map(x=>({title:x.title,link:x.link,date:x.pubDate,img:x.thumbnail||x.enclosure?.link||'',text:stripHTML(x.content||x.description)}));
   }catch(e1){
-   const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(f.url));
+   const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(feedUrl));
    const xml=new DOMParser().parseFromString(await r.text(),'text/xml');
    items=[...xml.querySelectorAll('item')].slice(0,12).map(x=>({
     title:x.querySelector('title')?.textContent||'',link:x.querySelector('link')?.textContent||'',
@@ -383,7 +383,8 @@ async function fetchFeed(key){
     img:x.querySelector('enclosure')?.getAttribute('url')||'',
     text:stripHTML(x.querySelector('description')?.textContent||'')}));
   }
-  if(!items.length)throw new Error('empty feed');
+  if(items.length)break; }catch(e){lastErr=e;items=[]} }
+  if(!items.length)throw lastErr||new Error('empty feed');
   feedItems=items.slice(0,12);
   st.textContent=f.name+' • '+feedItems.length+' taza khabrain • Khabar par tap karein, detail yahin khulegi';
   grid.innerHTML=feedItems.map((n,i)=>`<article class="card feed-card" data-i="${i}">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div class="pad"><span class="badge">${esc(f.name)}</span><h3 class="ur">${esc(n.title)}</h3><p class="ur">${esc(n.text.slice(0,180))}...</p><p class="meta">${esc(n.date||'')} • Detail parhne ke liye tap karein</p></div></article>`).join('');
@@ -399,13 +400,13 @@ function openFeedNews(i,source){
  $('#modalLink').href=n.link||'#';$('#newsModal').classList.add('open');document.body.style.overflow='hidden';
 }
 document.addEventListener('DOMContentLoaded',()=>{
- let current='geo';
+ let current='ary';
  $$('#feedTabs .tab').forEach(b=>b.onclick=()=>{$$('#feedTabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.feed;fetchFeed(current)});
  $('#feedGrid')?.addEventListener('click',e=>{const c=e.target.closest('.feed-card');if(c)openFeedNews(+c.dataset.i,FEEDS[current].name)});
  const close=()=>{$('#newsModal').classList.remove('open');document.body.style.overflow=''};
  $('#modalClose')?.addEventListener('click',close);
  $('#newsModal')?.addEventListener('click',e=>{if(e.target.id==='newsModal')close()});
- fetchFeed('geo');
+ fetchFeed('ary');
 });
 </script>
 </body>
