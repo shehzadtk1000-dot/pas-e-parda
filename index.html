@@ -98,18 +98,46 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer p,fo
 .feed{grid-template-columns:repeat(2,1fr)}footer .wrap{grid-template-columns:1fr}.topbar{font-size:12px}
 }
 
-/* FINAL MOBILE FIX v4 - side hide khatam */
-.hero{grid-template-columns:1fr!important}
-.grid{grid-template-columns:1fr!important}
+/* FINAL MOBILE FIX v3 */
+*{max-width:100%}
+.hero>*,.grid>*,.side>*,.two>*{min-width:0}
+.side .card{display:flex!important;align-items:center}
+.side .card>img{width:92px!important;height:74px!important;flex:0 0 92px!important;object-fit:cover}
+.side .card>div{min-width:0!important;flex:1;overflow-wrap:break-word}
+.side h3{font-size:15px!important}
+@media(max-width:1100px){
+ .hero,.two{grid-template-columns:1fr!important}
+ .grid{grid-template-columns:repeat(2,1fr)!important}
+ .menu{display:none;position:absolute;top:100%;left:3%;right:3%;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;flex-direction:column;box-shadow:var(--shadow)}
+ .menu.open{display:flex}.burger{display:block!important}
+}
+@media(max-width:700px){
+ .grid{grid-template-columns:1fr!important}
+ .live-grid{grid-template-columns:repeat(2,1fr)!important}
+ .feed{grid-template-columns:repeat(2,1fr)!important}
+ .side .card>img{width:82px!important;height:68px!important;flex-basis:82px!important}
+ .logo h1{font-size:21px}.main-news img{height:230px}
+ footer .wrap{grid-template-columns:1fr}
+}
+
+/* MOBILE + FEED FIX */
+.hero{grid-template-columns:1fr!important}.grid{grid-template-columns:1fr!important}
 .side .card{display:flex!important;align-items:center;overflow:hidden}
 .side .card>img{width:88px!important;height:70px!important;flex:0 0 88px!important;object-fit:cover}
-.side .card>div{min-width:0!important;flex:1}
-.side h3{font-size:15px!important;overflow-wrap:break-word}
+.side .card>div{min-width:0!important;flex:1}.side h3{font-size:15px!important;overflow-wrap:break-word}
 .menu{display:none;position:absolute;top:100%;left:3%;right:3%;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;flex-direction:column;box-shadow:var(--shadow)}
 .menu.open{display:flex}.burger{display:block!important}
+#feedGrid{display:grid;grid-template-columns:1fr;gap:16px}
+.feed-card{cursor:pointer}.feed-card img{height:200px}
+#newsModal{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:none;overflow:auto;padding:16px}
+#newsModal.open{display:block}
+.modal-box{background:var(--card);color:var(--text);max-width:760px;margin:24px auto;border-radius:20px;overflow:hidden}
+.modal-box img{width:100%;max-height:340px;object-fit:cover}
+.modal-box .pad{line-height:2}
+#modalClose{position:sticky;top:10px;float:right;margin:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;z-index:2}
 @media(min-width:1024px){
- .hero{grid-template-columns:1.7fr 1fr!important}
- .grid{grid-template-columns:repeat(3,1fr)!important}
+ .hero{grid-template-columns:1.7fr 1fr!important}.grid{grid-template-columns:repeat(3,1fr)!important}
+ #feedGrid{grid-template-columns:repeat(3,1fr)}
  .menu{display:flex;position:static;flex-direction:row;border:0;box-shadow:none;padding:0}
  .burger{display:none!important}
 }
@@ -175,13 +203,15 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer p,fo
 
 <section>
 <div class="sec-head"><h2>News <span>Feed</span></h2><span class="ur">قومی خبریں</span></div>
-<div class="feed">
-<a href="https://www.geonewsurdu.tv/" target="_blank" rel="noopener">Geo News Urdu ↗</a>
-<a href="https://urdu.arynews.tv/" target="_blank" rel="noopener">ARY News Urdu ↗</a>
-<a href="https://urdu.dunyanews.tv/" target="_blank" rel="noopener">Dunya News ↗</a>
-<a href="https://www.express.pk/sports/" target="_blank" rel="noopener">Express Sports ↗</a>
-<a href="https://www.urdupoint.com/" target="_blank" rel="noopener">UrduPoint ↗</a>
+<div class="tabs" id="feedTabs">
+<button class="tab active" data-feed="geo">Geo Urdu</button>
+<button class="tab" data-feed="ary">ARY Urdu</button>
+<button class="tab" data-feed="dunya">Dunya Urdu</button>
+<button class="tab" data-feed="express">Express</button>
+<button class="tab" data-feed="urdupoint">UrduPoint</button>
 </div>
+<p class="meta" id="feedStatus">Feed news load ho rahi hai...</p>
+<div id="feedGrid"></div>
 </section>
 
 <section id="articles"><div class="two">
@@ -223,6 +253,16 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer p,fo
 <div><h3>Team</h3><p>Pas-e-Parda Team<br>© 2027 Pas-e-Parda</p></div>
 </div></footer>
 
+
+<div id="newsModal" role="dialog" aria-modal="true"><div class="modal-box">
+<button id="modalClose" aria-label="Close">✕</button>
+<img id="modalImg" alt="">
+<div class="pad"><span class="badge" id="modalSource"></span>
+<h2 class="ur" id="modalTitle"></h2>
+<p class="meta" id="modalDate"></p>
+<div class="ur" id="modalText"></div>
+<p><a class="btn" id="modalLink" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:14px">Official Source par Mukammal Khabar ↗</a></p>
+</div></div></div>
 <button id="floatBtn" aria-label="Back to top, drag to move">↑</button>
 <div id="toast"></div>
 
@@ -314,6 +354,59 @@ function drag(el,onClick){
  el.addEventListener('pointercancel',()=>down=false);
 }
 document.addEventListener('DOMContentLoaded',init);
+
+/* FEED NEWS SYSTEM - khabar isi website par */
+const FEEDS={
+ geo:{name:'Geo News Urdu',url:'https://www.geonewsurdu.tv/rss/1/1'},
+ ary:{name:'ARY News Urdu',url:'https://urdu.arynews.tv/feed/'},
+ dunya:{name:'Dunya News Urdu',url:'https://urdu.dunyanews.tv/rss/latest'},
+ express:{name:'Express News',url:'https://www.express.pk/feed/'},
+ urdupoint:{name:'UrduPoint',url:'https://www.urdupoint.com/rss/urdupoint.xml'}
+};
+let feedItems=[];
+const stripHTML=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent.trim()};
+async function fetchFeed(key){
+ const f=FEEDS[key],grid=$('#feedGrid'),st=$('#feedStatus');
+ if(!grid)return; st.textContent=f.name+' se taza khabrain load ho rahi hain...';grid.innerHTML='';
+ try{
+  let items=[];
+  try{
+   const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(f.url));
+   const j=await r.json(); if(j.status!=='ok')throw new Error('rss2json fail');
+   items=j.items.map(x=>({title:x.title,link:x.link,date:x.pubDate,img:x.thumbnail||x.enclosure?.link||'',text:stripHTML(x.content||x.description)}));
+  }catch(e1){
+   const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(f.url));
+   const xml=new DOMParser().parseFromString(await r.text(),'text/xml');
+   items=[...xml.querySelectorAll('item')].slice(0,12).map(x=>({
+    title:x.querySelector('title')?.textContent||'',link:x.querySelector('link')?.textContent||'',
+    date:x.querySelector('pubDate')?.textContent||'',
+    img:x.querySelector('enclosure')?.getAttribute('url')||'',
+    text:stripHTML(x.querySelector('description')?.textContent||'')}));
+  }
+  if(!items.length)throw new Error('empty feed');
+  feedItems=items.slice(0,12);
+  st.textContent=f.name+' • '+feedItems.length+' taza khabrain • Khabar par tap karein, detail yahin khulegi';
+  grid.innerHTML=feedItems.map((n,i)=>`<article class="card feed-card" data-i="${i}">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div class="pad"><span class="badge">${esc(f.name)}</span><h3 class="ur">${esc(n.title)}</h3><p class="ur">${esc(n.text.slice(0,180))}...</p><p class="meta">${esc(n.date||'')} • Detail parhne ke liye tap karein</p></div></article>`).join('');
+ }catch(e){
+  console.warn(e);st.innerHTML=f.name+' feed abhi load nahi ho saki. Internet check karke dobara tab dabayen. <a href="'+f.url+'" target="_blank" rel="noopener" style="color:var(--red);font-weight:700">Official feed ↗</a>';
+ }
+}
+function openFeedNews(i,source){
+ const n=feedItems[i];if(!n)return;
+ $('#modalImg').src=n.img||'';$('#modalImg').style.display=n.img?'block':'none';
+ $('#modalSource').textContent=source;$('#modalTitle').textContent=n.title;
+ $('#modalDate').textContent=n.date||'';$('#modalText').textContent=n.text||'Is khabar ki tafseel feed mein nahi ayi.';
+ $('#modalLink').href=n.link||'#';$('#newsModal').classList.add('open');document.body.style.overflow='hidden';
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ let current='geo';
+ $$('#feedTabs .tab').forEach(b=>b.onclick=()=>{$$('#feedTabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');current=b.dataset.feed;fetchFeed(current)});
+ $('#feedGrid')?.addEventListener('click',e=>{const c=e.target.closest('.feed-card');if(c)openFeedNews(+c.dataset.i,FEEDS[current].name)});
+ const close=()=>{$('#newsModal').classList.remove('open');document.body.style.overflow=''};
+ $('#modalClose')?.addEventListener('click',close);
+ $('#newsModal')?.addEventListener('click',e=>{if(e.target.id==='newsModal')close()});
+ fetchFeed('geo');
+});
 </script>
 </body>
 </html>
