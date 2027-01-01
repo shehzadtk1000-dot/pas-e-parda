@@ -97,6 +97,22 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer p,fo
 .main-news img{height:230px}.main-news h2{font-size:23px}.grid{grid-template-columns:1fr}.live-grid{grid-template-columns:repeat(2,1fr)}
 .feed{grid-template-columns:repeat(2,1fr)}footer .wrap{grid-template-columns:1fr}.topbar{font-size:12px}
 }
+
+/* FINAL MOBILE FIX v4 - side hide khatam */
+.hero{grid-template-columns:1fr!important}
+.grid{grid-template-columns:1fr!important}
+.side .card{display:flex!important;align-items:center;overflow:hidden}
+.side .card>img{width:88px!important;height:70px!important;flex:0 0 88px!important;object-fit:cover}
+.side .card>div{min-width:0!important;flex:1}
+.side h3{font-size:15px!important;overflow-wrap:break-word}
+.menu{display:none;position:absolute;top:100%;left:3%;right:3%;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;flex-direction:column;box-shadow:var(--shadow)}
+.menu.open{display:flex}.burger{display:block!important}
+@media(min-width:1024px){
+ .hero{grid-template-columns:1.7fr 1fr!important}
+ .grid{grid-template-columns:repeat(3,1fr)!important}
+ .menu{display:flex;position:static;flex-direction:row;border:0;box-shadow:none;padding:0}
+ .burger{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -211,13 +227,15 @@ footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}footer p,fo
 <div id="toast"></div>
 
 <script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)};
-$('#dateNow').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-if(localStorage.getItem('pp-dark')==='1')document.body.classList.add('dark');
-$('#darkBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('pp-dark',document.body.classList.contains('dark')?'1':'0')};
-$('#burger').onclick=()=>$('#menu').classList.toggle('open');
-$$('.menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+'use strict';
+/* Pas-e-Parda - Vanilla JS | IDs: dateNow,darkBtn,burger,menu,tickerText,heroBadge,heroTitle,heroText,heroTime,sideNews,tabs,newsGrid,liveGrid,articleList,adminForm,aType,aCat,aTitle,aText,aImg,clearBtn,floatBtn,dragLogo,toast */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const H48=48*60*60*1000;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeImg=u=>{try{const x=new URL(u);return['http:','https:'].includes(x.protocol)?x.href:''}catch{return''}};
+function toast(msg){try{const t=$('#toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}catch(e){console.warn(e)}}
+window.toast=toast;
 
 const sample=[
 {type:'Local News',cat:'Tank District',title:'ٹانک میں ترقیاتی کاموں کا جائزہ، عوام کو سہولت کی امید',text:'Tank District mein local masail aur taraqqiati kamon par Pas-e-Parda ki khaas report.',img:'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=900&q=80',time:'1 hour ago'},
@@ -225,48 +243,77 @@ const sample=[
 {type:'Local News',cat:'North Waziristan',title:'شمالی وزیرستان کی تازہ صورتحال، مقامی آوازیں',text:'North Waziristan se ground report aur awami raye.',img:'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&q=80',time:'3 hours ago'},
 {type:'Local News',cat:'D.I. Khan Division',title:'ڈیرہ اسماعیل خان ڈویژن میں موسم اور ٹریفک اپڈیٹ',text:'D.I. Khan Division ke liye mausam, safar aur aham elaanat.',img:'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=900&q=80',time:'4 hours ago'},
 {type:'Local News',cat:'Pakistan',title:'پاکستان بھر سے اہم قومی خبریں ایک نظر میں',text:'Mulk bhar ki bari khabrain mukhtasar andaz mein.',img:'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900&q=80',time:'5 hours ago'},
-{type:'Article',cat:'Tank District',title:'پسِ پردہ: مقامی صحافت کیوں ضروری ہے؟',text:'Chhote shehron ki awaz baray media tak pohanchana hi Pas-e-Parda ka maqsad hai.',img:'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900&q=80',time:'Today'}
-];
-function myNews(){
- try{const n=JSON.parse(localStorage.getItem('pp-news')||'null');
- if(!n)return null;
- if(Date.now()-n.createdAt>48*60*60*1000){localStorage.removeItem('pp-news');return null}
- return n}catch(e){return null}
+{type:'Article',cat:'Tank District',title:'پسِ پردہ: مقامی صحافت کیوں ضروری ہے؟',text:'Chhote shehron ki awaz baray media tak pohanchana hi Pas-e-Parda ka maqsad hai.',img:'https://images.unsplash.com/photo-1495020689067-958852a7765e?w=900&q=80',time:'Today'}];
+
+function getMyNews(){
+ try{
+  const raw=localStorage.getItem('pp-news'); if(!raw)return null;
+  const n=JSON.parse(raw);
+  if(!n||typeof n.title!=='string'||!Number.isFinite(n.createdAt))throw new Error('Invalid saved news');
+  if(Date.now()-n.createdAt>H48){localStorage.removeItem('pp-news');return null} /* 48h: feed/sample overwrites */
+  return n;
+ }catch(e){console.warn('Saved news cleared:',e);try{localStorage.removeItem('pp-news')}catch{} return null}
+}
+function cardHTML(n){
+ const img=safeImg(n.img)||sample[0].img;
+ return `<article class="card"><img src="${esc(img)}" alt="${esc(n.cat)} news" width="900" height="506" loading="lazy" onerror="this.src='${sample[0].img}'"><div class="pad"><span class="badge">${esc(n.cat)}</span> <span class="badge gold">${esc(n.type)}</span><h3 class="ur">${esc(n.title)}</h3><p>${esc(n.text)}</p><p class="meta">✍️ Pas-e-Parda Team • ${esc(n.time||'Just now')}</p></div></article>`;
 }
 function render(cat='All'){
- const mine=myNews(); let list=mine?[mine,...sample]:[...sample];
- if(mine){
-   if(mine.type==='Breaking News')$('#tickerText').innerHTML='<span class="ur">'+mine.title+' &nbsp;•&nbsp; Pas-e-Parda Team</span>';
-   if(mine.type==='Headline'){$('#heroTitle').textContent=mine.title;$('#heroText').textContent=mine.text;$('#heroBadge').textContent=mine.cat.toUpperCase()}
- }
- const filtered=list.filter(n=>cat==='All'||n.cat===cat);
- $('#newsGrid').innerHTML=filtered.map(n=>`<article class="card"><img src="${n.img||sample[0].img}" alt="${n.cat} news" width="900" height="506" loading="lazy"><div class="pad"><span class="badge">${n.cat}</span> <span class="badge gold">${n.type}</span><h3 class="ur">${n.title}</h3><p>${n.text}</p><p class="meta">✍️ Pas-e-Parda Team • ${n.time||'Just now'}</p></div></article>`).join('')||'<p>Is category mein abhi news nahi.</p>';
- $('#sideNews').innerHTML=list.slice(0,4).map(n=>`<article class="card"><img src="${n.img||sample[0].img}" alt="" width="96" height="76"><div><span class="badge">${n.cat}</span><h3 class="ur">${n.title}</h3><p class="meta">${n.time||'Just now'}</p></div></article>`).join('');
- const arts=list.filter(n=>n.type==='Article');
- if(arts.length)$('#articleList').innerHTML=arts.map(n=>`<h3 class="ur">${n.title}</h3><p>${n.text}</p><p class="meta">Pas-e-Parda Team</p><hr style="border-color:var(--border);margin:14px 0">`).join('');
+ try{
+  const mine=getMyNews(), list=mine?[mine,...sample]:[...sample];
+  if(mine?.type==='Breaking News'&&$('#tickerText'))$('#tickerText').innerHTML=`<span class="ur">${esc(mine.title)} &nbsp;•&nbsp; Pas-e-Parda Team</span>`;
+  if(mine?.type==='Headline'){
+    if($('#heroTitle'))$('#heroTitle').textContent=mine.title;
+    if($('#heroText'))$('#heroText').textContent=mine.text;
+    if($('#heroBadge'))$('#heroBadge').textContent=mine.cat.toUpperCase();
+    if($('#heroTime'))$('#heroTime').textContent='Just now';
+  }
+  const filtered=list.filter(n=>cat==='All'||n.cat===cat);
+  if($('#newsGrid'))$('#newsGrid').innerHTML=filtered.length?filtered.map(cardHTML).join(''):'<p>Is category mein abhi news nahi.</p>';
+  if($('#sideNews'))$('#sideNews').innerHTML=list.slice(0,4).map(n=>`<article class="card"><img src="${esc(safeImg(n.img)||sample[0].img)}" alt="" width="96" height="76" loading="lazy"><div><span class="badge">${esc(n.cat)}</span><h3 class="ur">${esc(n.title)}</h3><p class="meta">${esc(n.time||'Just now')}</p></div></article>`).join('');
+  const arts=list.filter(n=>n.type==='Article');
+  if(arts.length&&$('#articleList'))$('#articleList').innerHTML=arts.map(n=>`<h3 class="ur">${esc(n.title)}</h3><p>${esc(n.text)}</p><p class="meta">Pas-e-Parda Team</p><hr style="border-color:var(--border);margin:14px 0">`).join('');
+ }catch(e){console.error(e);toast('News load nahi ho saki, page refresh karein')}
 }
-render();
-$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');render(b.dataset.cat)});
-
-$('#liveGrid').innerHTML=Array.from({length:24},(_,i)=>`<div class="channel" onclick="toast('Channel ${i+1} ka link jald add hoga')"><div class="play">▶</div><b>Channel ${i+1}</b><br><small>Live TV Slot</small></div>`).join('');
-
-$('#adminForm').onsubmit=e=>{e.preventDefault();
- const n={type:$('#aType').value,cat:$('#aCat').value,title:$('#aTitle').value.trim(),text:$('#aText').value.trim(),img:$('#aImg').value.trim(),time:'Just now',createdAt:Date.now()};
- localStorage.setItem('pp-news',JSON.stringify(n));render();e.target.reset();
- toast('✅ News publish ho gayi — 48 hours valid');window.scrollTo({top:0,behavior:'smooth'});
-};
-$('#clearBtn').onclick=()=>{localStorage.removeItem('pp-news');render();toast('Aapki news remove ho gayi')};
-
-/* draggable floating button + logo */
-function drag(el,clickFn){
- let down=false,moved=false,sx,sy,ox,oy;
- el.addEventListener('pointerdown',e=>{down=true;moved=false;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;el.setPointerCapture(e.pointerId)});
+function init(){
+ try{
+  if($('#dateNow'))$('#dateNow').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  try{if(localStorage.getItem('pp-dark')==='1')document.body.classList.add('dark')}catch{}
+  $('#darkBtn')?.addEventListener('click',()=>{const on=document.body.classList.toggle('dark');try{localStorage.setItem('pp-dark',on?'1':'0')}catch{} toast(on?'🌙 Dark mode ON':'☀️ Light mode ON')});
+  $('#burger')?.addEventListener('click',()=>$('#menu')?.classList.toggle('open'));
+  $$('.menu a').forEach(a=>a.addEventListener('click',()=>$('#menu')?.classList.remove('open')));
+  $$('.tab').forEach(btn=>btn.addEventListener('click',()=>{$$('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');render(btn.dataset.cat||'All')}));
+  if($('#liveGrid'))$('#liveGrid').innerHTML=Array.from({length:24},(_,i)=>`<div class="channel" role="button" tabindex="0" data-channel="${i+1}"><div class="play">▶</div><b>Channel ${i+1}</b><br><small>Live TV Slot</small></div>`).join('');
+  $('#liveGrid')?.addEventListener('click',e=>{const c=e.target.closest('.channel');if(c)toast(`Channel ${c.dataset.channel} ka link jald add hoga`)});
+  $('#adminForm')?.addEventListener('submit',e=>{
+   e.preventDefault();
+   try{
+    const title=$('#aTitle').value.trim(), text=$('#aText').value.trim(), imgRaw=$('#aImg').value.trim();
+    if(title.length<5)return toast('⚠️ Title kam az kam 5 characters likhen');
+    if(text.length<10)return toast('⚠️ News detail kam az kam 10 characters likhen');
+    if(imgRaw&&!safeImg(imgRaw))return toast('⚠️ Image URL sahi nahi, https:// se shuru karein');
+    const news={type:$('#aType').value,cat:$('#aCat').value,title,text,img:safeImg(imgRaw),time:'Just now',createdAt:Date.now()};
+    localStorage.setItem('pp-news',JSON.stringify(news));
+    render(document.querySelector('.tab.active')?.dataset.cat||'All');
+    e.target.reset(); toast('✅ News publish ho gayi — 48 hours valid');
+    window.scrollTo({top:0,behavior:'smooth'});
+   }catch(err){console.error(err);toast('❌ Save nahi ho saka, browser storage check karein')}
+  });
+  $('#clearBtn')?.addEventListener('click',()=>{try{localStorage.removeItem('pp-news')}catch{} render();toast('Aapki news remove ho gayi')});
+  render();
+  drag($('#floatBtn'),()=>window.scrollTo({top:0,behavior:'smooth'}));
+  drag($('#dragLogo'));
+ }catch(e){console.error('Init error:',e)}
+}
+function drag(el,onClick){
+ if(!el)return; let down=false,moved=false,sx=0,sy=0,ox=0,oy=0;
+ el.addEventListener('pointerdown',e=>{down=true;moved=false;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;try{el.setPointerCapture(e.pointerId)}catch{}});
  el.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
-  if(moved&&el.id==='floatBtn'){el.style.left=(ox+dx)+'px';el.style.top=(oy+dy)+'px';el.style.right='auto';el.style.bottom='auto'}});
- el.addEventListener('pointerup',()=>{down=false;if(!moved&&clickFn)clickFn()});
+  if(moved&&el.id==='floatBtn'){el.style.left=Math.max(0,Math.min(innerWidth-70,ox+dx))+'px';el.style.top=Math.max(0,Math.min(innerHeight-70,oy+dy))+'px';el.style.right='auto';el.style.bottom='auto'}});
+ el.addEventListener('pointerup',()=>{down=false;if(!moved)onClick?.()});
+ el.addEventListener('pointercancel',()=>down=false);
 }
-drag($('#floatBtn'),()=>window.scrollTo({top:0,behavior:'smooth'}));
-drag($('#dragLogo'));
+document.addEventListener('DOMContentLoaded',init);
 </script>
 </body>
 </html>
