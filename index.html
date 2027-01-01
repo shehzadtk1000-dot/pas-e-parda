@@ -376,8 +376,7 @@ function renderFeed(key='All'){
 
 /* ---------- Admin: GitHub API se admin-news.json update ---------- */
 const b64encode=s=>btoa(unescape(encodeURIComponent(s)));
-const b64decode=s=>decodeURIComponent(escape(atob(s.replace(/
-/g,''))));
+const b64decode=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,''))));
 function getToken(){try{return localStorage.getItem('pp-token')||''}catch{return''}}
 async function ghAdminFile(token){
  const r=await fetch(`https://api.github.com/repos/${REPO}/contents/admin-news.json`,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
